@@ -119,11 +119,16 @@ function ns.ScoreText(score)
     return (score == ns.FAIL_SCORE and "X" or tostring(score)) .. "/" .. ns.MAX_GUESSES
 end
 
--- Spoiler-free text for guild chat, e.g. "Guild Wordle #12 4/6: _Y__G _GY__ GGG_Y GGGGG"
+-- Raid target icons for guild chat: triangle (green) = right spot, star (yellow) = in the
+-- word, skull = not in the word. The short {rtN} codes keep a 6-guess loss under the
+-- 255-character chat limit ("{triangle}" is twice as long).
+local SHARE_ICONS = { ["2"] = "{rt4}", ["1"] = "{rt1}", ["0"] = "{rt8}" }
+
+-- Spoiler-free text for guild chat, e.g. "Guild Wordle #12 2/6: {rt8}{rt1}... {rt4}{rt4}..."
 function ns.ShareText(puzzle, score, pattern)
     local rows = {}
     for r = 1, #pattern / 5 do
-        rows[r] = pattern:sub(r * 5 - 4, r * 5):gsub("2", "G"):gsub("1", "Y"):gsub("0", "_")
+        rows[r] = pattern:sub(r * 5 - 4, r * 5):gsub("[012]", SHARE_ICONS)
     end
     return ("Guild Wordle #%d %s: %s"):format(puzzle, ns.ScoreText(score), table.concat(rows, " "))
 end

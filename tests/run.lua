@@ -219,9 +219,10 @@ do
     check(not ns.IsValidResult(2, "01000x2222"), "bad characters")
     check(not ns.IsValidResult(0, ""), "score 0")
 
-    eq(ns.ShareText(12, 3, "010000120022222"), "Guild Wordle #12 3/6: _Y___ _YG__ GGGGG", "share text")
-    eq(ns.ShareText(12, 7, ("00000"):rep(6)), "Guild Wordle #12 X/6: _____ _____ _____ _____ _____ _____", "share text loss")
-    check(#ns.ShareText(99999, 7, ("01201"):rep(6)) < 255, "share text fits in chat")
+    eq(ns.ShareText(12, 2, "0120022222"),
+        "Guild Wordle #12 2/6: {rt8}{rt1}{rt4}{rt8}{rt8} {rt4}{rt4}{rt4}{rt4}{rt4}", "share text uses raid icons")
+    eq(ns.ShareText(12, 7, ("00000"):rep(6)), "Guild Wordle #12 X/6: " .. ("{rt8}"):rep(5) .. (" " .. ("{rt8}"):rep(5)):rep(5), "share text loss")
+    check(#ns.ShareText(99999, 7, ("01201"):rep(6)) <= 255, "longest share text fits in chat")
 
     check(ns.IsNewerVersion("1.0.1", "1.0.0"), "newer patch")
     check(ns.IsNewerVersion("1.10", "1.9"), "numeric compare")

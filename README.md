@@ -9,8 +9,9 @@ A daily five-letter word puzzle for World of Warcraft: Forever, shared with your
   results from whoever is online.
 - **Personal stats.** Games played, win %, current and best streak, and guess distribution
   (per character).
-- **Share button.** Posts a spoiler-free summary to guild chat:
-  `Guild Wordle #12 4/6: _Y__G _GY__ GGG_Y GGGGG`
+- **Share button.** Posts a spoiler-free summary to guild chat using raid icons:
+  triangle = right spot, star = in the word, skull = not in the word, one row per guess.
+  `Guild Wordle #12 2/6: {rt8}{rt1}{rt4}{rt8}{rt8} {rt4}{rt4}{rt4}{rt4}{rt4}`
 
 ## Install
 
