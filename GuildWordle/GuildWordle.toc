@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: Guild Wordle
+## Notes: A daily five-letter word puzzle, shared with your whole guild.
+## Author: GoodBot
+## Version: 1.0.0
+## SavedVariables: GuildWordleDB
+## SavedVariablesPerCharacter: GuildWordleCharDB
+## IconTexture: Interface\Icons\INV_Misc_Book_09
+## AddonCompartmentFunc: GuildWordle_OnCompartmentClick
+
+Words.lua
+Logic.lua
+Core.lua
+Comm.lua
+UI.lua
+Board.lua
